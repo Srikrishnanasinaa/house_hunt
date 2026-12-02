@@ -1,0 +1,45 @@
+:root { --bg:#f4f6f5; --ink:#17302b; --muted:#5f716c; --line:#d8e0dd; --card:#fff; --accent:#1f7a5c; --bad:#b3372c; --warm:#c97a1a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; align-items:center; padding:.8rem 1.5rem; background:var(--ink); color:#fff; }
+h1 { margin:0; font-size:1.3rem; } h2 { margin:.2rem 0 .6rem; font-size:1.25rem; } h3 { margin:1rem 0 .3rem; font-size:1rem; }
+main { max-width:1040px; margin:0 auto; padding:1.25rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem; margin-bottom:1rem; }
+.narrow { max-width:520px; margin:1.5rem auto; }
+.bar { display:flex; flex-wrap:wrap; gap:.8rem; align-items:end; }
+label { display:block; font-weight:600; margin:.5rem 0; } .bar label { margin:0; }
+input, textarea, select { width:100%; padding:.5rem; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; color:inherit; }
+.bar select, .bar input { width:auto; min-width:120px; }
+button { padding:.5rem 1rem; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+button.ghost { background:transparent; color:inherit; border:1px solid var(--line); }
+button:disabled { opacity:.5; cursor:default; }
+.tab { background:transparent; border-radius:0; border-bottom:3px solid transparent; padding:.4rem .7rem; }
+.tab.on { border-bottom-color:#7bd3b0; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:1rem; }
+.listing { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.listing img, .noimg { width:100%; height:180px; object-fit:cover; display:block; background:#e4ebe8; cursor:pointer; }
+.body { padding:.8rem; }
+.title { font-weight:700; color:var(--ink); text-decoration:none; display:block; }
+.price { color:var(--accent); font-weight:700; font-size:1.15rem; }
+.badges { display:flex; gap:.4rem; margin-bottom:.3rem; }
+.badge { background:var(--accent); color:#fff; font-size:.75rem; padding:.05rem .5rem; border-radius:99px; }
+.badge.alt { background:#e4ebe8; color:var(--ink); text-transform:capitalize; }
+.heart { background:transparent; color:var(--warm); border:1px solid var(--warm); padding:.2rem .6rem; }
+.heart.on { background:var(--warm); color:#fff; }
+.actions { display:flex; gap:.5rem; margin-top:.5rem; align-items:center; flex-wrap:wrap; }
+.muted { color:var(--muted); } .error { color:var(--bad); min-height:1.4em; margin:.25rem 0; }
+.notice { background:#fdecea; color:var(--bad); border:1px solid #f3c1bb; border-radius:6px; padding:.5rem .8rem; }
+.notice.ok { background:#e5f4ec; color:var(--accent); border-color:#b8dcc9; }
+.pager { display:flex; gap:1rem; justify-content:center; align-items:center; margin:1.2rem 0; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:.75rem; margin-bottom:1rem; }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.6rem 1rem; }
+.tile b { display:block; font-size:1.6rem; line-height:1.2; } .tile span { color:var(--muted); font-size:.9rem; }
+.row3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:.6rem; }
+.detail { display:grid; grid-template-columns:1.2fr 1fr; gap:1.2rem; }
+.detail img, .detail .noimg { height:320px; border-radius:8px; cursor:default; }
+@media (max-width:760px) { .detail { grid-template-columns:1fr; } }
+.msg { border-left:4px solid var(--accent); }
+.badge.closed { background:var(--bad); }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+code { background:#eef2f0; padding:.05rem .3rem; border-radius:4px; }

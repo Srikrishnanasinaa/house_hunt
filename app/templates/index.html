@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Hunt</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header>
+  <h1>House Hunt</h1>
+  <nav>
+    <button class="tab on" data-tab="browse">Browse</button>
+    <button class="tab" data-tab="saved" data-auth>Saved</button>
+    <button class="tab" data-tab="mine" data-auth>My listings</button>
+    <button class="tab" data-tab="inbox" data-auth>Messages</button>
+    <button class="tab" data-tab="form" data-auth>Add listing</button>
+    <button class="tab" id="login-btn">Log in</button>
+    <button class="tab" id="logout" hidden>Log out</button>
+  </nav>
+</header>
+<main>
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <section id="login" class="view card narrow" hidden>
+    <h2>Log in or create an account</h2>
+    <form id="auth-form">
+      <label>Username <input id="username" required></label>
+      <label>Email (for new accounts) <input id="email" type="email"></label>
+      <label>Password <input id="password" type="password" minlength="6" required></label>
+      <p id="auth-msg" class="error" role="alert"></p>
+      <button type="submit" data-mode="login">Log in</button>
+      <button type="submit" class="ghost" data-mode="register">Create account</button>
+    </form>
+  </section>
+
+  <section id="browse" class="view">
+    <form id="filters" class="card bar">
+      <label>Location <input id="f-location" placeholder="e.g. Hyderabad"></label>
+      <label>Max price <input id="f-price" type="number" min="0"></label>
+      <label>Bedrooms <select id="f-beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+      <label>Type <select id="f-type"></select></label>
+      <label>For <select id="f-listing"><option value="">Sale or rent</option><option value="sale">Sale</option><option value="rent">Rent</option></select></label>
+      <label>Sort <select id="f-sort"><option value="newest">Newest</option><option value="price_asc">Price, low to high</option><option value="price_desc">Price, high to low</option></select></label>
+      <button type="submit">Search</button>
+      <button type="button" class="ghost" id="f-clear">Clear</button>
+    </form>
+    <div id="browse-list" class="grid"></div>
+    <div class="pager"><button class="ghost" id="prev">Previous</button><span id="pager-info" class="muted"></span><button class="ghost" id="next">Next</button></div>
+  </section>
+
+  <section id="detail" class="view" hidden></section>
+  <section id="saved" class="view" hidden><div id="saved-list" class="grid"></div></section>
+  <section id="mine" class="view" hidden><div id="tiles" class="tiles"></div><div id="mine-list" class="grid"></div></section>
+  <section id="inbox" class="view" hidden></section>
+
+  <section id="form" class="view card narrow" hidden>
+    <h2 id="form-title">Add a listing</h2>
+    <form id="property-form">
+      <label>Title <input name="title" required></label>
+      <label>Description <textarea name="description" rows="3"></textarea></label>
+      <label>Price (rent: per month) <input name="price" type="number" min="0" required></label>
+      <label>Location <input name="location" required></label>
+      <div class="row3">
+        <label>Bedrooms <input name="bedrooms" type="number" min="0" max="20"></label>
+        <label>Bathrooms <input name="bathrooms" type="number" min="0" max="20"></label>
+        <label>Area (sq ft) <input name="area_sqft" type="number" min="1"></label>
+      </div>
+      <div class="row3">
+        <label>Type <select name="property_type"></select></label>
+        <label>For <select name="listing_type"><option value="sale">Sale</option><option value="rent">Rent</option></select></label>
+      </div>
+      <label>Photo <input name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+      <p id="form-msg" class="error" role="alert"></p>
+      <button type="submit">Save listing</button>
+      <button type="button" class="ghost" id="form-cancel">Cancel</button>
+    </form>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
